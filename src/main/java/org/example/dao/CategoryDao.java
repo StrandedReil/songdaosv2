@@ -8,21 +8,18 @@ import java.util.List;
 
 public class CategoryDao {
     public int create(Category category){
-        String sql = "INSERT INTO categories (name) VALUES (?)"; // (?) is a placeholder
-        try(// Connect to database
+        String sql = "INSERT INTO categories (name) VALUES (?)";
+        try(
             Connection connection = DatabaseConfig.getConnection();
-            // Create SQL statement for JDBC
             PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS))
         {
 
-            // Assign value to parameter number one
             statement.setString(1, category.getName());
-            // Execute SQL statement
             statement.executeUpdate();
 
             try(ResultSet keys = statement.getGeneratedKeys()){
-                if(keys.next()){ // moves the cursor
-                    return keys.getInt(1); // actually gets the ID
+                if(keys.next()){
+                    return keys.getInt(1);
                 }
             }
             throw new RuntimeException("No ID");

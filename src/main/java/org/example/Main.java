@@ -21,8 +21,8 @@ public class Main {
 
         SongDao songDao = new SongDao();
 
-        // int song1Id = songDao.create(new Song("Last Friday Night", 2, "Katy Perry"));
-        // int song2Id = songDao.create(new Song("I Was Made For Loving You", 1, "KISS"));
+        // int song1Id = songDao.create(new Song("is it really worth it", 2, "twonty"));
+        // int song2Id = songDao.create(new Song("you are my sunshine", 1, "lebron"));
 
         List<Song> listOfSongsWithCategory = songDao.findAllWithCategory();
         for (int i = 0; i < listOfSongsWithCategory.size(); i++) {
@@ -35,7 +35,7 @@ public class Main {
         }
         System.out.println();
 
-        //int song3Id = songDao.create(new Song("Good Evening", 2, "Emka"));
+        //int song3Id = songDao.create(new Song("Hello world", 2, "c418"));
         SongDao.updateTitle(4, "Good Hello Bye");
 
         SongDao.deleteById(5);

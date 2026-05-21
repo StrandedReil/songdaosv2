@@ -17,9 +17,7 @@ public class SongDao {
                 Connection connection = DatabaseConfig.getConnection();
                 PreparedStatement statement = connection.prepareStatement(sqlQuery, PreparedStatement.RETURN_GENERATED_KEYS)
         ){
-
             statement.setString(1, song.getTitle());
-
             statement.setString(2, song.getArtist());
             statement.setInt(3, song.getCategoryId());
             statement.executeUpdate();
